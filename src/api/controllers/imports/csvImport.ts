@@ -21,11 +21,12 @@ export const CsvImportHandler = (req: Request, res: Response) => {
             ?.pipe(csvParser())
             ?.on('data', (row) => {
                 csvData.push(row as CsvFileInput);
+                console.log("Row===>", row);
             })
             ?.on('end', async () => {
                 const mcq = CreateMCQs(csvData, subTopicId);
                 await mccDbCreation(mcq);
-                 const sequence = CreateSequenceQuestions(csvData, subTopicId);
+                const sequence = CreateSequenceQuestions(csvData, subTopicId);
                 await sequenceQuestions(sequence);
                 const multipleShort = CreateMultipleShortQuestions(csvData, subTopicId);
                 await multipleShortDbCreation(multipleShort);
@@ -41,7 +42,7 @@ export const CsvImportHandler = (req: Request, res: Response) => {
                 // await shortDbCreation(shortQuestions);
                 // const longQuestions = createLongQuestions(csvData, subTopicId);
                 // await longDbCreation(longQuestions);
-               
+
                 deleteFile(path);
             })
             ?.on('error', (error) => {
@@ -200,7 +201,7 @@ export const CreateMultipleShortV2Questions = (csvData: CsvFileInput[], subTopic
                 question: x?.Question,
                 difficultyLevel: x?.DifficultyLevel,
                 type: x?.Type,
-                answerCount:  0,
+                answerCount: 0,
                 questionImage: x?.QuestionImage,
             } as Question;
             ShortQuestions?.push(question);
@@ -212,7 +213,7 @@ export const CreateMultipleShortV2Questions = (csvData: CsvFileInput[], subTopic
                         type: y?.Type,
                         answerImage: y?.AnswerImage,
                         importId: question?.importId,
-                        additional:x?.Additional,
+                        additional: x?.Additional,
                     } as Answer);
                 }
             })
