@@ -21,25 +21,26 @@ export const CsvImportHandler = (req: Request, res: Response) => {
             ?.pipe(csvParser())
             ?.on('data', (row) => {
                 csvData.push(row as CsvFileInput);
+                console.log("Row===>", row);
             })
             ?.on('end', async () => {
-                const mcq = CreateMCQs(csvData, subTopicId);
-                await mccDbCreation(mcq);
-                 const sequence = CreateSequenceQuestions(csvData, subTopicId);
-                await sequenceQuestions(sequence);
-                const multipleShort = CreateMultipleShortQuestions(csvData, subTopicId);
-                await multipleShortDbCreation(multipleShort);
-                const multipleTrueFalse = CreateMultipleTrueFalseQuestions(csvData, subTopicId);
-                await multipleShortDbCreation(multipleTrueFalse);
-                const fillInTheBlanksQuestion = CreateFillInTheBlankQuestions(csvData, subTopicId);
-                await multipleShortDbCreation(fillInTheBlanksQuestion);
-                const multiFillInTheBlanksQuestion = CreateMultiFillInTheBlankQuestions(csvData, subTopicId);
-                await multipleShortDbCreation(multiFillInTheBlanksQuestion);
+                // const mcq = CreateMCQs(csvData, subTopicId);
+                // await mccDbCreation(mcq);
+                // const sequence = CreateSequenceQuestions(csvData, subTopicId);
+                // await sequenceQuestions(sequence);
+                // const multipleShort = CreateMultipleShortQuestions(csvData, subTopicId);
+                // await multipleShortDbCreation(multipleShort);
+                // const multipleTrueFalse = CreateMultipleTrueFalseQuestions(csvData, subTopicId);
+                // await multipleShortDbCreation(multipleTrueFalse);
+                // const fillInTheBlanksQuestion = CreateFillInTheBlankQuestions(csvData, subTopicId);
+                // await multipleShortDbCreation(fillInTheBlanksQuestion);
+                // const multiFillInTheBlanksQuestion = CreateMultiFillInTheBlankQuestions(csvData, subTopicId);
+                // await multipleShortDbCreation(multiFillInTheBlanksQuestion);
                 // const shortQuestions = createShortQuestions(csvData, subTopicId);
                 // await shortDbCreation(shortQuestions);
                 // const longQuestions = createLongQuestions(csvData, subTopicId);
                 // await longDbCreation(longQuestions);
-               
+
                 deleteFile(path);
             })
             ?.on('error', (error) => {
