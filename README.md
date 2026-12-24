@@ -1,5 +1,7 @@
 # Komras AI – Backend
 
+[![CI](https://github.com/imranfarooq-dev/komras-ai-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/imranfarooq-dev/komras-ai-backend/actions/workflows/ci.yml)
+
 This is the backend server for **Komras AI**, an online Learning Management System (LMS) built using Node.js, Express, TypeScript, and PostgreSQL.
 
 ## 🚀 Features
