@@ -42,6 +42,10 @@ app.get('/', (req, res) => {
     res.send('Hello World!');
 });
 
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
+
 
 
 app.use('/api/v1', routes)

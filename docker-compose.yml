@@ -1,0 +1,55 @@
+services:
+  api:
+    build: .
+    image: ghcr.io/imranfarooq-dev/komras-ai-backend:latest
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      NODE_ENV: production
+      PORT: "8000"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-komras}:${POSTGRES_PASSWORD:-komras}@postgres:5432/${POSTGRES_DB:-komras}?schema=public"
+      JWT_SECRET: "${JWT_SECRET:-}"
+      CLOUDINARY_CLOUD_NAME: "${CLOUDINARY_CLOUD_NAME:-}"
+      CLOUDINARY_API_KEY: "${CLOUDINARY_API_KEY:-}"
+      CLOUDINARY_API_SECRET: "${CLOUDINARY_API_SECRET:-}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8000/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    volumes:
+      - uploads:/app/src/uploads
+    networks:
+      - backend
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-komras}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-komras}"
+      POSTGRES_DB: "${POSTGRES_DB:-komras}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-komras} -d ${POSTGRES_DB:-komras}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgdata:
+  uploads:
