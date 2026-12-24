@@ -1,6 +1,9 @@
 {
   "name": "lms-server",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
   "description": "",
   "main": "app.js",
   "scripts": {
